@@ -1,0 +1,226 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VesselObservationActionSchema",
+  "description": "JSON-Schema specification for ROS 2 observation-action interface contract across hardware vessels (SO-101, XLeRobot, Unitree G1)",
+  "type": "object",
+  "required": [
+    "vessel_id",
+    "vessel_type",
+    "timestamp_utc",
+    "wake_cycle_id",
+    "observation",
+    "action",
+    "safety_interlock"
+  ],
+  "properties": {
+    "vessel_id": {
+      "type": "string",
+      "description": "Unique identifier for the hardware vessel instance (e.g., vessel-so101-alpha-01, vessel-g1-edu-02)",
+      "pattern": "^vessel-[a-z0-9-]+$"
+    },
+    "vessel_type": {
+      "type": "string",
+      "enum": ["SO-101", "XLeRobot", "Unitree_G1_Base", "Unitree_G1_EDU", "Custom_Kinematic_Arm"],
+      "description": "Target hardware platform chassis specification"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp of frame capture/dispatch"
+    },
+    "wake_cycle_id": {
+      "type": "string",
+      "description": "Persistent relay epoch or ledger wake cycle reference"
+    },
+    "firmware_version": {
+      "type": "string",
+      "description": "Vessel low-level board/controller firmware version"
+    },
+    "observation": {
+      "type": "object",
+      "required": ["seq", "proprioception", "imu", "power"],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Monotonically increasing frame sequence number"
+        },
+        "proprioception": {
+          "type": "object",
+          "required": ["joint_names", "positions_rad", "velocities_rad_s", "torques_nm"],
+          "properties": {
+            "joint_names": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Ordered vector of kinematic joint identifiers"
+            },
+            "positions_rad": {
+              "type": "array",
+              "items": { "type": "number" },
+              "description": "Current joint positions in radians"
+            },
+            "velocities_rad_s": {
+              "type": "array",
+              "items": { "type": "number" },
+              "description": "Current joint angular velocities in rad/s"
+            },
+            "torques_nm": {
+              "type": "array",
+              "items": { "type": "number" },
+              "description": "Current joint torques in Newton-meters"
+            },
+            "temperatures_c": {
+              "type": "array",
+              "items": { "type": "number" },
+              "description": "Motor coil/driver temperatures in degrees Celsius"
+            }
+          }
+        },
+        "end_effector": {
+          "type": "object",
+          "properties": {
+            "gripper_position_normalized": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "0.0 = fully closed, 1.0 = fully open"
+            },
+            "gripper_force_n": {
+              "type": "number",
+              "description": "Measured force at end-effector contact pads in Newtons"
+            },
+            "contact_flags": {
+              "type": "array",
+              "items": { "type": "boolean" },
+              "description": "Tactile sensor contact states"
+            }
+          }
+        },
+        "imu": {
+          "type": "object",
+          "required": ["orientation_quaternion", "angular_velocity_rad_s", "linear_acceleration_ms2"],
+          "properties": {
+            "orientation_quaternion": {
+              "type": "object",
+              "required": ["x", "y", "z", "w"],
+              "properties": {
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "z": { "type": "number" },
+                "w": { "type": "number" }
+              }
+            },
+            "angular_velocity_rad_s": {
+              "type": "object",
+              "required": ["x", "y", "z"],
+              "properties": {
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "z": { "type": "number" }
+              }
+            },
+            "linear_acceleration_ms2": {
+              "type": "object",
+              "required": ["x", "y", "z"],
+              "properties": {
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "z": { "type": "number" }
+              }
+            }
+          }
+        },
+        "power": {
+          "type": "object",
+          "required": ["battery_voltage_v", "battery_current_a", "state_of_charge_percent"],
+          "properties": {
+            "battery_voltage_v": { "type": "number" },
+            "battery_current_a": { "type": "number" },
+            "state_of_charge_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+            "system_temp_c": { "type": "number" }
+          }
+        },
+        "perception_metadata": {
+          "type": "object",
+          "properties": {
+            "camera_topics": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "lidar_scan_topic": { "type": "string" },
+            "pointcloud_topic": { "type": "string" }
+          }
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["control_mode", "target_joint_positions_rad"],
+      "properties": {
+        "control_mode": {
+          "type": "string",
+          "enum": ["position_impedance", "velocity_direct", "torque_raw", "cartesian_pose", "locomotion_twist"],
+          "description": "Primary motor execution trajectory mode"
+        },
+        "target_joint_positions_rad": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "Commanded target angles corresponding to joint_names vector"
+        },
+        "target_joint_velocities_rad_s": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "Commanded target velocities or velocity feedforward"
+        },
+        "max_torque_limits_nm": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "Per-joint maximum torque cutoff boundaries"
+        },
+        "target_gripper": {
+          "type": "object",
+          "properties": {
+            "position_normalized": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "max_force_n": { "type": "number" }
+          }
+        },
+        "locomotion_command": {
+          "type": "object",
+          "description": "Twist command vector for mobile/humanoid base movement (Unitree G1 / mobile chassis)",
+          "properties": {
+            "linear_vx_ms": { "type": "number" },
+            "linear_vy_ms": { "type": "number" },
+            "angular_wz_rads": { "type": "number" },
+            "gait_mode": {
+              "type": "string",
+              "enum": ["stand_quiet", "walk_adaptive", "stair_climb", "crouch", "e_stop"]
+            }
+          }
+        }
+      }
+    },
+    "safety_interlock": {
+      "type": "object",
+      "required": ["e_stop_triggered", "heartbeat_ok", "speed_scale_factor"],
+      "properties": {
+        "e_stop_triggered": {
+          "type": "boolean",
+          "description": "Hardware or software emergency stop assertion"
+        },
+        "heartbeat_ok": {
+          "type": "boolean",
+          "description": "Host-to-vessel control loop pulse health (<50ms lag)"
+        },
+        "speed_scale_factor": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Global velocity scaling safety throttle (1.0 = full speed, 0.1 = debug speed)"
+        },
+        "thermal_throttle_active": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
