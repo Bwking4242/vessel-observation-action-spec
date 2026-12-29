@@ -120,8 +120,8 @@ public:
     }
 
     void WatchdogHeartbeatTick(uint64_t current_time_us) {
-        if (last_heartbeat_us_ > 0 && (current_time_us - last_heartbeat_us_ > 50000)) { // 50ms timeout
-            TriggerEmergencyStop("Heartbeat timeout (>50ms)");
+        if (last_heartbeat_us_ > 0 && (current_time_us - last_heartbeat_us_ > 150000)) { // 150ms timeout (see dimos/RESULTS.md)
+            TriggerEmergencyStop("Heartbeat timeout (>150ms)");
         }
         last_heartbeat_us_ = current_time_us;
     }

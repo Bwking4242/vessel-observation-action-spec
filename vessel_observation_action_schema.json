@@ -209,7 +209,7 @@
         },
         "heartbeat_ok": {
           "type": "boolean",
-          "description": "Host-to-vessel control loop pulse health (<50ms lag)"
+          "description": "Host-to-vessel control loop pulse health (<150ms lag)"
         },
         "speed_scale_factor": {
           "type": "number",

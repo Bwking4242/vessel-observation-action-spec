@@ -11,10 +11,11 @@ An open, schema-strict observation-action contract for ROS 2 robots, from 6-DOF 
 | `vessel_ros2_bridge.py` | Python bridge that validates frames against the schema and runs the safety checks. |
 | `vessel_telemetry_node.cpp` | C++ reference node showing how the same checks sit in a ROS 2 control loop. |
 | `tests/test_failure_paths.py` | Software tests for the bridge's safety paths. |
+| `dimos/` | dimOS `Module` version of the interlock for the Unitree Go2, with a replay test on a real Go2 recording. See `dimos/RESULTS.md`. |
 
 ## Safety rules in the spec
 
-- Heartbeat watchdog: a gap of more than 50 ms trips the emergency stop.
+- Heartbeat watchdog: a gap of more than 150 ms trips the emergency stop. This was 50 ms until we tested it on a real Go2 recording. Odom there arrives every ~53 ms, so 50 ms tripped constantly with nothing wrong (see `dimos/RESULTS.md`).
 - Thermal cutoff: any joint above 85.0 °C trips the emergency stop.
 - The `safety_interlock.e_stop_triggered` flag always wins.
 - Speed scaling through `speed_scale_factor`.
@@ -24,8 +25,9 @@ An open, schema-strict observation-action contract for ROS 2 robots, from 6-DOF 
 | Part | Status |
 | --- | --- |
 | JSON Schema | Written. The sample frame validates. |
-| Python bridge | Runs. `tests/test_failure_paths.py` passes 6 software tests: a normal frame, a frame over 85 °C, the e-stop flag, a frame missing a required field, a late heartbeat (60 ms) and an on-time one. |
+| Python bridge | Runs. `tests/test_failure_paths.py` passes 7 software tests: a normal frame, a frame over 85 °C, the e-stop flag, a frame missing a required field, a late heartbeat (160 ms), a 117 ms gap (the worst seen on the real Go2) that must not trip, and an on-time one. |
 | C++ node | Reference code. It passes a standard C++17 syntax check, but it uses placeholder types and has **not** been built against ROS 2 (`rclcpp`) yet. |
+| dimOS module | Replayed against dimOS's public Go2 recording (real odom, simulated commands). At 150 ms: 0 false trips in 1,198 commands, and 5 of 5 injected dropouts caught. Not yet run inside the dimOS runtime; thermal and battery cutoffs are untested because that recording has no lowstate. |
 | Hardware | None yet. No physical robot has run this. Hardware tests depend on getting test hardware. |
 
 ## Run it
@@ -34,6 +36,7 @@ An open, schema-strict observation-action contract for ROS 2 robots, from 6-DOF 
 pip install jsonschema
 python vessel_ros2_bridge.py
 python tests/test_failure_paths.py
+python dimos/run_go2_replay.py   # downloads the 84 MB Go2 recording on first run
 ```
 
 ## Roadmap

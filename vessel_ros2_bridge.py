@@ -2,7 +2,7 @@
 Vessel ROS 2 Telemetry & Action Validation Bridge Node (Python)
 ---------------------------------------------------------------
 Implements real-time telemetry processing, JSON-Schema validation,
-sub-50ms watchdog monitoring, and emergency stop interlocks.
+150 ms watchdog monitoring, and emergency stop interlocks.
 """
 
 import os
@@ -48,11 +48,15 @@ class VesselROS2Bridge:
         self.sequence_counter += 1
         return True
 
+    # 150 ms: real Go2 odom arrives every ~53 ms (max gap 117 ms in dimOS go2_short),
+    # so 50 ms false-tripped 78% of frames. See dimos/RESULTS.md.
+    WATCHDOG_TIMEOUT_S = 0.150
+
     def watchdog_tick(self):
-        """Sub-50ms watchdog pulse check."""
+        """150 ms watchdog pulse check."""
         now = time.time()
-        if (now - self.last_heartbeat) > 0.050: # 50ms
-            self.trigger_e_stop("Watchdog heartbeat timeout (>50ms)")
+        if (now - self.last_heartbeat) > self.WATCHDOG_TIMEOUT_S:
+            self.trigger_e_stop("Watchdog heartbeat timeout (>150ms)")
         self.last_heartbeat = now
 
     def trigger_e_stop(self, reason: str):
