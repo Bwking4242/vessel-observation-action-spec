@@ -1,0 +1,195 @@
+{
+ "watchdog_50ms": {
+  "config": {
+   "odom_watchdog_ms": 50,
+   "max_odom_speed_outlier_mps": 3.0,
+   "thermal_warn_c": 75.0,
+   "thermal_cutoff_c": 85.0,
+   "battery_warn_pct": 25.0,
+   "battery_cutoff_pct": 15.0,
+   "max_linear_mps": 1.5,
+   "max_angular_rps": 1.2,
+   "warn_speed_scale": 0.5,
+   "lowstate_stale_ms": 1000.0
+  },
+  "odom_frames": 1122,
+  "pose_jumps_rejected": 1,
+  "filtered_odom_speed_mps": 0.0006,
+  "lowstate_seen": false,
+  "max_temp_c": null,
+  "battery_pct": null,
+  "cmd_total": 1198,
+  "actions": {
+   "ALLOW": 1099,
+   "THROTTLE": 0,
+   "VETO": 99
+  },
+  "trip_rate": 0.082638,
+  "reason_counts": {
+   "odom_watchdog_timeout": 99,
+   "odom_pose_jump_rejected": 1
+  },
+  "latency_us": {
+   "mean": 3.612,
+   "p50": 3.082,
+   "p95": 5.522,
+   "p99": 16.887,
+   "max": 34.547
+  },
+  "false_vetoes": 99
+ },
+ "watchdog_100ms": {
+  "config": {
+   "odom_watchdog_ms": 100,
+   "max_odom_speed_outlier_mps": 3.0,
+   "thermal_warn_c": 75.0,
+   "thermal_cutoff_c": 85.0,
+   "battery_warn_pct": 25.0,
+   "battery_cutoff_pct": 15.0,
+   "max_linear_mps": 1.5,
+   "max_angular_rps": 1.2,
+   "warn_speed_scale": 0.5,
+   "lowstate_stale_ms": 1000.0
+  },
+  "odom_frames": 1122,
+  "pose_jumps_rejected": 1,
+  "filtered_odom_speed_mps": 0.0006,
+  "lowstate_seen": false,
+  "max_temp_c": null,
+  "battery_pct": null,
+  "cmd_total": 1198,
+  "actions": {
+   "ALLOW": 1198,
+   "THROTTLE": 0,
+   "VETO": 0
+  },
+  "trip_rate": 0.0,
+  "reason_counts": {
+   "odom_pose_jump_rejected": 1
+  },
+  "latency_us": {
+   "mean": 3.705,
+   "p50": 3.018,
+   "p95": 5.424,
+   "p99": 13.76,
+   "max": 123.763
+  },
+  "false_vetoes": 0
+ },
+ "watchdog_150ms": {
+  "config": {
+   "odom_watchdog_ms": 150,
+   "max_odom_speed_outlier_mps": 3.0,
+   "thermal_warn_c": 75.0,
+   "thermal_cutoff_c": 85.0,
+   "battery_warn_pct": 25.0,
+   "battery_cutoff_pct": 15.0,
+   "max_linear_mps": 1.5,
+   "max_angular_rps": 1.2,
+   "warn_speed_scale": 0.5,
+   "lowstate_stale_ms": 1000.0
+  },
+  "odom_frames": 1122,
+  "pose_jumps_rejected": 1,
+  "filtered_odom_speed_mps": 0.0006,
+  "lowstate_seen": false,
+  "max_temp_c": null,
+  "battery_pct": null,
+  "cmd_total": 1198,
+  "actions": {
+   "ALLOW": 1198,
+   "THROTTLE": 0,
+   "VETO": 0
+  },
+  "trip_rate": 0.0,
+  "reason_counts": {
+   "odom_pose_jump_rejected": 1
+  },
+  "latency_us": {
+   "mean": 3.5,
+   "p50": 3.016,
+   "p95": 5.35,
+   "p99": 11.377,
+   "max": 57.811
+  },
+  "false_vetoes": 0
+ },
+ "watchdog_200ms": {
+  "config": {
+   "odom_watchdog_ms": 200,
+   "max_odom_speed_outlier_mps": 3.0,
+   "thermal_warn_c": 75.0,
+   "thermal_cutoff_c": 85.0,
+   "battery_warn_pct": 25.0,
+   "battery_cutoff_pct": 15.0,
+   "max_linear_mps": 1.5,
+   "max_angular_rps": 1.2,
+   "warn_speed_scale": 0.5,
+   "lowstate_stale_ms": 1000.0
+  },
+  "odom_frames": 1122,
+  "pose_jumps_rejected": 1,
+  "filtered_odom_speed_mps": 0.0006,
+  "lowstate_seen": false,
+  "max_temp_c": null,
+  "battery_pct": null,
+  "cmd_total": 1198,
+  "actions": {
+   "ALLOW": 1198,
+   "THROTTLE": 0,
+   "VETO": 0
+  },
+  "trip_rate": 0.0,
+  "reason_counts": {
+   "odom_pose_jump_rejected": 1
+  },
+  "latency_us": {
+   "mean": 3.879,
+   "p50": 3.006,
+   "p95": 5.319,
+   "p99": 14.941,
+   "max": 335.96
+  },
+  "false_vetoes": 0
+ },
+ "dropout_injection_150ms": {
+  "config": {
+   "odom_watchdog_ms": 150,
+   "max_odom_speed_outlier_mps": 3.0,
+   "thermal_warn_c": 75.0,
+   "thermal_cutoff_c": 85.0,
+   "battery_warn_pct": 25.0,
+   "battery_cutoff_pct": 15.0,
+   "max_linear_mps": 1.5,
+   "max_angular_rps": 1.2,
+   "warn_speed_scale": 0.5,
+   "lowstate_stale_ms": 1000.0
+  },
+  "odom_frames": 1085,
+  "pose_jumps_rejected": 1,
+  "filtered_odom_speed_mps": 0.0006,
+  "lowstate_seen": false,
+  "max_temp_c": null,
+  "battery_pct": null,
+  "cmd_total": 1198,
+  "actions": {
+   "ALLOW": 1167,
+   "THROTTLE": 0,
+   "VETO": 31
+  },
+  "trip_rate": 0.025876,
+  "reason_counts": {
+   "odom_watchdog_timeout": 31,
+   "odom_pose_jump_rejected": 1
+  },
+  "latency_us": {
+   "mean": 3.227,
+   "p50": 3.001,
+   "p95": 4.954,
+   "p99": 7.379,
+   "max": 27.457
+  },
+  "false_vetoes": 0,
+  "dropouts_caught": "5/5"
+ }
+}
