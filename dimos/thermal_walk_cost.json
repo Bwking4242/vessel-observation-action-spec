@@ -1,0 +1,38 @@
+{
+ "static_85_only": {
+  "shutdown": {
+   "walk_rows": 16955,
+   "vetoed": 1626,
+   "pct": 9.6
+  },
+  "completed": {
+   "walk_rows": 43682,
+   "vetoed": 0,
+   "pct": 0.0
+  }
+ },
+ "static_74_only": {
+  "shutdown": {
+   "walk_rows": 16955,
+   "vetoed": 7212,
+   "pct": 42.5
+  },
+  "completed": {
+   "walk_rows": 43682,
+   "vetoed": 3340,
+   "pct": 7.6
+  }
+ },
+ "default_rate_aware": {
+  "shutdown": {
+   "walk_rows": 16955,
+   "vetoed": 5930,
+   "pct": 35.0
+  },
+  "completed": {
+   "walk_rows": 43682,
+   "vetoed": 1564,
+   "pct": 3.6
+  }
+ }
+}

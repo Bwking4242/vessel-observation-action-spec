@@ -1,0 +1,106 @@
+{
+ "static_85_only": {
+  "20260728_01": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 36.5,
+   "hottest_motor_at_shutdown_c": 86.0
+  },
+  "20260806_01": {
+   "holding_at_shutdown": false,
+   "continuous_stop_min": null,
+   "hottest_motor_at_shutdown_c": 82.0
+  },
+  "20260811_01": {
+   "holding_at_shutdown": false,
+   "continuous_stop_min": null,
+   "hottest_motor_at_shutdown_c": 83.02
+  },
+  "20260812_00": {
+   "holding_at_shutdown": false,
+   "continuous_stop_min": null,
+   "hottest_motor_at_shutdown_c": 83.0
+  },
+  "20260812_01": {
+   "holding_at_shutdown": false,
+   "continuous_stop_min": null,
+   "hottest_motor_at_shutdown_c": 71.05
+  },
+  "20260813_00": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 1.9,
+   "hottest_motor_at_shutdown_c": 86.0
+  },
+  "20260826_00": {
+   "holding_at_shutdown": false,
+   "continuous_stop_min": null,
+   "hottest_motor_at_shutdown_c": 84.02
+  },
+  "20260827_00": {
+   "holding_at_shutdown": false,
+   "continuous_stop_min": null,
+   "hottest_motor_at_shutdown_c": 84.08
+  },
+  "20260911_01": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 15.4,
+   "hottest_motor_at_shutdown_c": 86.0
+  },
+  "20260911_02": {
+   "holding_at_shutdown": false,
+   "continuous_stop_min": null,
+   "hottest_motor_at_shutdown_c": 81.0
+  }
+ },
+ "default_rate_aware": {
+  "20260728_01": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 36.7,
+   "hottest_motor_at_shutdown_c": 86.0
+  },
+  "20260806_01": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 4.3,
+   "hottest_motor_at_shutdown_c": 82.0
+  },
+  "20260811_01": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 6.4,
+   "hottest_motor_at_shutdown_c": 83.02
+  },
+  "20260812_00": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 4.5,
+   "hottest_motor_at_shutdown_c": 83.0
+  },
+  "20260812_01": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 0.4,
+   "hottest_motor_at_shutdown_c": 71.05
+  },
+  "20260813_00": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 21.3,
+   "hottest_motor_at_shutdown_c": 86.0
+  },
+  "20260826_00": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 3.5,
+   "hottest_motor_at_shutdown_c": 84.02
+  },
+  "20260827_00": {
+   "holding_at_shutdown": false,
+   "continuous_stop_min": null,
+   "hottest_motor_at_shutdown_c": 84.08
+  },
+  "20260911_01": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 17.2,
+   "hottest_motor_at_shutdown_c": 86.0
+  },
+  "20260911_02": {
+   "holding_at_shutdown": true,
+   "continuous_stop_min": 8.5,
+   "hottest_motor_at_shutdown_c": 81.0
+  }
+ }
+}

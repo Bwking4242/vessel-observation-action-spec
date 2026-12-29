@@ -1,0 +1,886 @@
+{
+ "static_85_only": {
+  "20260803_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 3143,
+   "walk_veto": 0,
+   "walk_throttle": 1156,
+   "first": {
+    "thermal_throttle": 4480.53,
+    "battery_throttle": 8740.191,
+    "battery_cutoff": 10754.48
+   }
+  },
+  "20260817_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 2389,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260825_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 2404,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260826_00": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 1863,
+   "walk_veto": 0,
+   "walk_throttle": 677,
+   "shutdown_s": 3739.921,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 1357.022,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": null,
+   "first": {
+    "thermal_throttle": 2382.899
+   }
+  },
+  "20260827_00": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 1889,
+   "walk_veto": 0,
+   "walk_throttle": 753,
+   "shutdown_s": 3791.937,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 1511.52,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": null,
+   "first": {
+    "thermal_throttle": 2280.417
+   }
+  },
+  "20260904_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 3803,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260908_00": {
+   "split": "test",
+   "end": "battery",
+   "walk_rows": 5196,
+   "walk_veto": 624,
+   "walk_throttle": 504,
+   "battery_cutoff_lead_s": 1250.625,
+   "battery_throttle_lead_s": 2262.3689999999997,
+   "first": {
+    "battery_throttle": 8168.292,
+    "battery_cutoff": 9180.036
+   }
+  },
+  "20260910_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 4085,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260911_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 3590,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260911_01": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 3322,
+   "walk_veto": 477,
+   "walk_throttle": 1357,
+   "shutdown_s": 6668.669,
+   "thermal_cutoff_lead_s": 1029.8000000000002,
+   "thermal_throttle_lead_s": 3679.569,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 1029.8000000000002,
+   "first": {
+    "thermal_throttle": 2989.1,
+    "thermal_cutoff": 5638.869,
+    "battery_throttle": 6196.926
+   }
+  },
+  "20260911_02": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 569,
+   "walk_veto": 0,
+   "walk_throttle": 82,
+   "shutdown_s": 1142.325,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 162.63600000000008,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": null,
+   "first": {
+    "thermal_throttle": 979.689
+   }
+  },
+  "20260915_00": {
+   "split": "test",
+   "end": "battery",
+   "walk_rows": 5777,
+   "walk_veto": 683,
+   "walk_throttle": 554,
+   "battery_cutoff_lead_s": 1369.0770000000011,
+   "battery_throttle_lead_s": 2481.201000000001,
+   "first": {
+    "battery_throttle": 9115.828,
+    "battery_cutoff": 10227.952
+   }
+  },
+  "20260804_00": {
+   "split": "train",
+   "end": "completed",
+   "walk_rows": 3122,
+   "walk_veto": 0,
+   "walk_throttle": 1064,
+   "first": {
+    "thermal_throttle": 6852.052,
+    "battery_throttle": 8689.991,
+    "battery_cutoff": 10561.823
+   }
+  },
+  "20260811_00": {
+   "split": "train",
+   "end": "completed",
+   "walk_rows": 1771,
+   "walk_veto": 0,
+   "walk_throttle": 109,
+   "first": {
+    "thermal_throttle": 5936.934,
+    "battery_throttle": 9578.449,
+    "battery_cutoff": 12359.113
+   }
+  },
+  "20260728_01": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 3694,
+   "walk_veto": 1092,
+   "walk_throttle": 1397,
+   "shutdown_s": 7415.677,
+   "thermal_cutoff_lead_s": 2198.1939999999995,
+   "thermal_throttle_lead_s": 4994.6179999999995,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 2198.1939999999995,
+   "first": {
+    "thermal_throttle": 2421.059,
+    "thermal_cutoff": 5217.483,
+    "battery_throttle": 6343.682,
+    "battery_cutoff": 7118.57
+   }
+  },
+  "20260806_01": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 813,
+   "walk_veto": 0,
+   "walk_throttle": 83,
+   "shutdown_s": 4082.991,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 3529.214,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": null,
+   "first": {
+    "thermal_throttle": 553.777
+   }
+  },
+  "20260811_01": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 899,
+   "walk_veto": 0,
+   "walk_throttle": 133,
+   "shutdown_s": 2405.782,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 264.86500000000024,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": null,
+   "first": {
+    "thermal_throttle": 2140.917
+   }
+  },
+  "20260812_00": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 1790,
+   "walk_veto": 0,
+   "walk_throttle": 169,
+   "shutdown_s": 6892.456,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 341.1300000000001,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": null,
+   "first": {
+    "thermal_throttle": 6551.326
+   }
+  },
+  "20260812_01": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 588,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "shutdown_s": 5242.74,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": null,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": null,
+   "first": {}
+  },
+  "20260813_00": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 1528,
+   "walk_veto": 57,
+   "walk_throttle": 484,
+   "shutdown_s": 3067.318,
+   "thermal_cutoff_lead_s": 112.41400000000021,
+   "thermal_throttle_lead_s": 1083.9920000000002,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 112.41400000000021,
+   "first": {
+    "thermal_throttle": 1983.326,
+    "thermal_cutoff": 2954.904
+   }
+  },
+  "20260814_00": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 2402,
+   "walk_veto": 0,
+   "walk_throttle": 573,
+   "first": {
+    "thermal_throttle": 3667.691
+   }
+  },
+  "20260817_01": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 3608,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260818_00": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 2392,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  }
+ },
+ "static_74_only": {
+  "20260803_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 3143,
+   "walk_veto": 1309,
+   "walk_throttle": 598,
+   "first": {
+    "thermal_throttle": 4237.727,
+    "thermal_cutoff": 4430.364,
+    "battery_throttle": 8740.191,
+    "battery_cutoff": 10754.48
+   }
+  },
+  "20260817_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 2389,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260825_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 2404,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260826_00": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 1863,
+   "walk_veto": 736,
+   "walk_throttle": 186,
+   "shutdown_s": 3739.921,
+   "thermal_cutoff_lead_s": 1475.46,
+   "thermal_throttle_lead_s": 1848.841,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 1475.46,
+   "first": {
+    "thermal_throttle": 1891.08,
+    "thermal_cutoff": 2264.461
+   }
+  },
+  "20260827_00": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 1889,
+   "walk_veto": 813,
+   "walk_throttle": 175,
+   "shutdown_s": 3791.937,
+   "thermal_cutoff_lead_s": 1629.9519999999998,
+   "thermal_throttle_lead_s": 1983.244,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 1629.9519999999998,
+   "first": {
+    "thermal_throttle": 1808.693,
+    "thermal_cutoff": 2161.985
+   }
+  },
+  "20260904_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 3803,
+   "walk_veto": 0,
+   "walk_throttle": 1272,
+   "first": {
+    "thermal_throttle": 5064.831
+   }
+  },
+  "20260908_00": {
+   "split": "test",
+   "end": "battery",
+   "walk_rows": 5196,
+   "walk_veto": 624,
+   "walk_throttle": 2243,
+   "battery_cutoff_lead_s": 1250.625,
+   "battery_throttle_lead_s": 2262.3689999999997,
+   "first": {
+    "thermal_throttle": 4665.336,
+    "battery_throttle": 8168.292,
+    "battery_cutoff": 9180.036
+   }
+  },
+  "20260910_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 4085,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260911_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 3590,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260911_01": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 3322,
+   "walk_veto": 1925,
+   "walk_throttle": 229,
+   "shutdown_s": 6668.669,
+   "thermal_cutoff_lead_s": 3864.25,
+   "thermal_throttle_lead_s": 4321.9400000000005,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 3864.25,
+   "first": {
+    "thermal_throttle": 2346.729,
+    "thermal_cutoff": 2804.419,
+    "battery_throttle": 6196.926
+   }
+  },
+  "20260911_02": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 569,
+   "walk_veto": 99,
+   "walk_throttle": 50,
+   "shutdown_s": 1142.325,
+   "thermal_cutoff_lead_s": 196.764,
+   "thermal_throttle_lead_s": 297.14200000000005,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 196.764,
+   "first": {
+    "thermal_throttle": 845.183,
+    "thermal_cutoff": 945.561
+   }
+  },
+  "20260915_00": {
+   "split": "test",
+   "end": "battery",
+   "walk_rows": 5777,
+   "walk_veto": 683,
+   "walk_throttle": 554,
+   "battery_cutoff_lead_s": 1369.0770000000011,
+   "battery_throttle_lead_s": 2481.201000000001,
+   "first": {
+    "battery_throttle": 9115.828,
+    "battery_cutoff": 10227.952
+   }
+  },
+  "20260804_00": {
+   "split": "train",
+   "end": "completed",
+   "walk_rows": 3122,
+   "walk_veto": 1166,
+   "walk_throttle": 386,
+   "first": {
+    "thermal_throttle": 1751.834,
+    "thermal_cutoff": 6643.378,
+    "battery_throttle": 8689.991,
+    "battery_cutoff": 10561.823
+   }
+  },
+  "20260811_00": {
+   "split": "train",
+   "end": "completed",
+   "walk_rows": 1771,
+   "walk_veto": 140,
+   "walk_throttle": 188,
+   "first": {
+    "thermal_throttle": 2331.499,
+    "thermal_cutoff": 2431.825,
+    "battery_throttle": 9578.449,
+    "battery_cutoff": 12359.113
+   }
+  },
+  "20260728_01": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 3694,
+   "walk_veto": 2571,
+   "walk_throttle": 222,
+   "shutdown_s": 7415.677,
+   "thermal_cutoff_lead_s": 5159.23,
+   "thermal_throttle_lead_s": 5604.889999999999,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 5159.23,
+   "first": {
+    "thermal_throttle": 1810.787,
+    "thermal_cutoff": 2256.447,
+    "battery_throttle": 6343.682,
+    "battery_cutoff": 7118.57
+   }
+  },
+  "20260806_01": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 813,
+   "walk_veto": 102,
+   "walk_throttle": 89,
+   "shutdown_s": 4082.991,
+   "thermal_cutoff_lead_s": 3547.2709999999997,
+   "thermal_throttle_lead_s": 3597.432,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 3547.2709999999997,
+   "first": {
+    "thermal_throttle": 485.559,
+    "thermal_cutoff": 535.72
+   }
+  },
+  "20260811_01": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 899,
+   "walk_veto": 148,
+   "walk_throttle": 51,
+   "shutdown_s": 2405.782,
+   "thermal_cutoff_lead_s": 294.96600000000035,
+   "thermal_throttle_lead_s": 397.3000000000002,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 294.96600000000035,
+   "first": {
+    "thermal_throttle": 2008.482,
+    "thermal_cutoff": 2110.816
+   }
+  },
+  "20260812_00": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 1790,
+   "walk_veto": 233,
+   "walk_throttle": 243,
+   "shutdown_s": 6892.456,
+   "thermal_cutoff_lead_s": 469.5560000000005,
+   "thermal_throttle_lead_s": 953.1590000000006,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 469.5560000000005,
+   "first": {
+    "thermal_throttle": 5939.297,
+    "thermal_cutoff": 6422.9
+   }
+  },
+  "20260812_01": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 588,
+   "walk_veto": 0,
+   "walk_throttle": 22,
+   "shutdown_s": 5242.74,
+   "thermal_cutoff_lead_s": 1312.1999999999998,
+   "thermal_throttle_lead_s": 2853.1099999999997,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 1312.1999999999998,
+   "first": {
+    "thermal_throttle": 2389.63,
+    "thermal_cutoff": 3930.54
+   }
+  },
+  "20260813_00": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 1528,
+   "walk_veto": 585,
+   "walk_throttle": 133,
+   "shutdown_s": 3067.318,
+   "thermal_cutoff_lead_s": 1172.3170000000002,
+   "thermal_throttle_lead_s": 1439.3010000000002,
+   "thermal_predicted_lead_s": null,
+   "thermal_stop_lead_s": 1172.3170000000002,
+   "first": {
+    "thermal_throttle": 1628.017,
+    "thermal_cutoff": 1895.001
+   }
+  },
+  "20260814_00": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 2402,
+   "walk_veto": 725,
+   "walk_throttle": 383,
+   "first": {
+    "thermal_throttle": 2599.714,
+    "thermal_cutoff": 3366.571
+   }
+  },
+  "20260817_01": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 3608,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260818_00": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 2392,
+   "walk_veto": 0,
+   "walk_throttle": 69,
+   "first": {
+    "thermal_throttle": 4657.416
+   }
+  }
+ },
+ "default_rate_aware": {
+  "20260803_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 3143,
+   "walk_veto": 555,
+   "walk_throttle": 936,
+   "first": {
+    "thermal_predicted": 680.265,
+    "thermal_throttle": 4480.53,
+    "battery_throttle": 8740.191,
+    "battery_cutoff": 10754.48
+   }
+  },
+  "20260817_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 2389,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260825_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 2404,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260826_00": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 1863,
+   "walk_veto": 554,
+   "walk_throttle": 136,
+   "shutdown_s": 3739.921,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 1357.022,
+   "thermal_predicted_lead_s": 1409.2149999999997,
+   "thermal_stop_lead_s": 1409.2149999999997,
+   "first": {
+    "thermal_predicted": 2330.706,
+    "thermal_throttle": 2382.899
+   }
+  },
+  "20260827_00": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 1889,
+   "walk_veto": 646,
+   "walk_throttle": 162,
+   "shutdown_s": 3791.937,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 1511.52,
+   "thermal_predicted_lead_s": 1619.915,
+   "thermal_stop_lead_s": 1619.915,
+   "first": {
+    "thermal_predicted": 2172.022,
+    "thermal_throttle": 2280.417
+   }
+  },
+  "20260904_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 3803,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260908_00": {
+   "split": "test",
+   "end": "battery",
+   "walk_rows": 5196,
+   "walk_veto": 624,
+   "walk_throttle": 504,
+   "battery_cutoff_lead_s": 1250.625,
+   "battery_throttle_lead_s": 2262.3689999999997,
+   "first": {
+    "battery_throttle": 8168.292,
+    "battery_cutoff": 9180.036
+   }
+  },
+  "20260910_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 4085,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260911_00": {
+   "split": "test",
+   "end": "completed",
+   "walk_rows": 3590,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260911_01": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 3322,
+   "walk_veto": 996,
+   "walk_throttle": 838,
+   "shutdown_s": 6668.669,
+   "thermal_cutoff_lead_s": 1029.8000000000002,
+   "thermal_throttle_lead_s": 3679.569,
+   "thermal_predicted_lead_s": 3187.7549999999997,
+   "thermal_stop_lead_s": 3187.7549999999997,
+   "first": {
+    "thermal_throttle": 2989.1,
+    "thermal_predicted": 3480.914,
+    "thermal_cutoff": 5638.869,
+    "battery_throttle": 6196.926
+   }
+  },
+  "20260911_02": {
+   "split": "test",
+   "end": "thermal_shutdown",
+   "walk_rows": 569,
+   "walk_veto": 254,
+   "walk_throttle": 0,
+   "shutdown_s": 1142.325,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 162.63600000000008,
+   "thermal_predicted_lead_s": 507.93500000000006,
+   "thermal_stop_lead_s": 507.93500000000006,
+   "first": {
+    "thermal_predicted": 634.39,
+    "thermal_throttle": 979.689
+   }
+  },
+  "20260915_00": {
+   "split": "test",
+   "end": "battery",
+   "walk_rows": 5777,
+   "walk_veto": 683,
+   "walk_throttle": 554,
+   "battery_cutoff_lead_s": 1369.0770000000011,
+   "battery_throttle_lead_s": 2481.201000000001,
+   "first": {
+    "battery_throttle": 9115.828,
+    "battery_cutoff": 10227.952
+   }
+  },
+  "20260804_00": {
+   "split": "train",
+   "end": "completed",
+   "walk_rows": 3122,
+   "walk_veto": 230,
+   "walk_throttle": 922,
+   "first": {
+    "thermal_predicted": 748.49,
+    "thermal_throttle": 6852.052,
+    "battery_throttle": 8689.991,
+    "battery_cutoff": 10561.823
+   }
+  },
+  "20260811_00": {
+   "split": "train",
+   "end": "completed",
+   "walk_rows": 1771,
+   "walk_veto": 779,
+   "walk_throttle": 0,
+   "first": {
+    "thermal_predicted": 2126.83,
+    "thermal_throttle": 5936.934,
+    "battery_throttle": 9578.449,
+    "battery_cutoff": 12359.113
+   }
+  },
+  "20260728_01": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 3694,
+   "walk_veto": 1583,
+   "walk_throttle": 906,
+   "shutdown_s": 7415.677,
+   "thermal_cutoff_lead_s": 2198.1939999999995,
+   "thermal_throttle_lead_s": 4994.6179999999995,
+   "thermal_predicted_lead_s": 4542.933999999999,
+   "thermal_stop_lead_s": 4542.933999999999,
+   "first": {
+    "thermal_throttle": 2421.059,
+    "thermal_predicted": 2872.743,
+    "thermal_cutoff": 5217.483,
+    "battery_throttle": 6343.682,
+    "battery_cutoff": 7118.57
+   }
+  },
+  "20260806_01": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 813,
+   "walk_veto": 318,
+   "walk_throttle": 0,
+   "shutdown_s": 4082.991,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 3529.214,
+   "thermal_predicted_lead_s": 3713.809,
+   "thermal_stop_lead_s": 3713.809,
+   "first": {
+    "thermal_predicted": 369.182,
+    "thermal_throttle": 553.777
+   }
+  },
+  "20260811_01": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 899,
+   "walk_veto": 321,
+   "walk_throttle": 0,
+   "shutdown_s": 2405.782,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 264.86500000000024,
+   "thermal_predicted_lead_s": 1145.7040000000002,
+   "thermal_stop_lead_s": 1145.7040000000002,
+   "first": {
+    "thermal_predicted": 1260.078,
+    "thermal_throttle": 2140.917
+   }
+  },
+  "20260812_00": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 1790,
+   "walk_veto": 476,
+   "walk_throttle": 33,
+   "shutdown_s": 6892.456,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": 341.1300000000001,
+   "thermal_predicted_lead_s": 5718.535,
+   "thermal_stop_lead_s": 5718.535,
+   "first": {
+    "thermal_predicted": 1173.921,
+    "thermal_throttle": 6551.326
+   }
+  },
+  "20260812_01": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 588,
+   "walk_veto": 129,
+   "walk_throttle": 0,
+   "shutdown_s": 5242.74,
+   "thermal_cutoff_lead_s": null,
+   "thermal_throttle_lead_s": null,
+   "thermal_predicted_lead_s": 4448.165,
+   "thermal_stop_lead_s": 4448.165,
+   "first": {
+    "thermal_predicted": 794.575
+   }
+  },
+  "20260813_00": {
+   "split": "val",
+   "end": "thermal_shutdown",
+   "walk_rows": 1528,
+   "walk_veto": 653,
+   "walk_throttle": 0,
+   "shutdown_s": 3067.318,
+   "thermal_cutoff_lead_s": 112.41400000000021,
+   "thermal_throttle_lead_s": 1083.9920000000002,
+   "thermal_predicted_lead_s": 1557.7380000000003,
+   "thermal_stop_lead_s": 1557.7380000000003,
+   "first": {
+    "thermal_predicted": 1509.58,
+    "thermal_throttle": 1983.326,
+    "thermal_cutoff": 2954.904
+   }
+  },
+  "20260814_00": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 2402,
+   "walk_veto": 0,
+   "walk_throttle": 573,
+   "first": {
+    "thermal_throttle": 3667.691
+   }
+  },
+  "20260817_01": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 3608,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  },
+  "20260818_00": {
+   "split": "val",
+   "end": "completed",
+   "walk_rows": 2392,
+   "walk_veto": 0,
+   "walk_throttle": 0,
+   "first": {}
+  }
+ }
+}

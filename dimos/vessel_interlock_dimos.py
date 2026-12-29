@@ -29,6 +29,7 @@ import math
 import statistics
 import threading
 import time
+from collections import deque
 from dataclasses import asdict, dataclass, field  # noqa: F401
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -56,6 +57,15 @@ class VesselInterlockConfig(ModuleConfig):
     max_angular_rps: float = 1.2
     warn_speed_scale: float = 0.5
     lowstate_stale_ms: float = 1000.0
+    # Rate-aware thermal gate. The Go2 shuts itself down near 86 C, but earlier when a
+    # motor heats fast: in the open Go2 motor thermal dataset, 7 of 10 shutdowns came
+    # before any motor reached 85 C (one at 74 C). So we also veto when the hottest
+    # motor, projected thermal_predict_horizon_s ahead at its heating rate over the last
+    # thermal_rate_window_s, would reach thermal_cutoff_c. Set the horizon to 0 to
+    # disable. Values chosen on that dataset's train/val sessions (see dimos/THERMAL.md).
+    thermal_predict_horizon_s: float = 900.0
+    thermal_rate_window_s: float = 300.0
+    thermal_predict_floor_c: float = 60.0
 
 
 # Only the interlock's own thresholds (ModuleConfig also carries RPC/transport plumbing).
@@ -63,6 +73,7 @@ INTERLOCK_FIELDS = (
     "odom_watchdog_ms", "max_odom_speed_outlier_mps", "thermal_warn_c", "thermal_cutoff_c",
     "battery_warn_pct", "battery_cutoff_pct", "max_linear_mps", "max_angular_rps",
     "warn_speed_scale", "lowstate_stale_ms",
+    "thermal_predict_horizon_s", "thermal_rate_window_s", "thermal_predict_floor_c",
 )
 
 
@@ -123,31 +134,42 @@ def _extract_pose_xy(msg: Any) -> Optional[Tuple[float, float]]:
     return fx, fy
 
 
+def _field(obj: Any, name: str) -> Any:
+    """Read a field from a dict (dimOS LowStateMsg is a TypedDict) or an object."""
+    if obj is None:
+        return None
+    if isinstance(obj, dict):
+        return obj.get(name)
+    return getattr(obj, name, None)
+
+
 def _extract_lowstate_telemetry(msg: Any) -> Tuple[Optional[float], Optional[float]]:
     """
-    Extract (max_temp_c, battery_pct) from dimOS LowStateMsg:
-      - bms_state.soc (battery %)
-      - motor_state[].temperature
-      - temperature_ntc1
-    Returns None for any field missing in the message.
+    Extract (max_motor_temp_c, battery_pct) from a Go2 low-state message.
+
+    dimOS delivers LowStateMsg as a plain dict, {"type", "topic", "data": {...}},
+    so fields are read by key, not attribute. The older attribute-only version
+    returned (None, None) for every real dimOS message, which left the thermal
+    and battery gates silently inactive. Objects with attributes still work.
+
+      - data.motor_state[].temperature  (unused slots report 0 and are skipped)
+      - data.bms_state.soc              (battery %)
+
+    The mainboard sensor (temperature_ntc1) is a different part with a different
+    limit, so it is no longer mixed into the motor threshold.
     """
+    data = _field(msg, "data")
+    if data is None:
+        data = msg
+
     temps: List[float] = []
-
-    motor_states = getattr(msg, "motor_state", None)
-    if motor_states:
-        for ms in motor_states:
-            t = getattr(ms, "temperature", None)
-            if t is not None and math.isfinite(float(t)):
-                temps.append(float(t))
-
-    ntc1 = getattr(msg, "temperature_ntc1", None)
-    if ntc1 is not None and math.isfinite(float(ntc1)):
-        temps.append(float(ntc1))
-
+    for ms in _field(data, "motor_state") or []:
+        t = _field(ms, "temperature")
+        if t is not None and math.isfinite(float(t)) and float(t) > 0.0:
+            temps.append(float(t))
     max_temp = max(temps) if temps else None
 
-    bms = getattr(msg, "bms_state", None)
-    soc = getattr(bms, "soc", None) if bms is not None else None
+    soc = _field(_field(data, "bms_state"), "soc")
     battery_pct = float(soc) if (soc is not None and math.isfinite(float(soc))) else None
 
     return max_temp, battery_pct
@@ -183,6 +205,7 @@ class VesselInterlock(Module):
         self._last_lowstate_s: Optional[float] = None
         self._max_temp_c: Optional[float] = None
         self._battery_pct: Optional[float] = None
+        self._temp_hist: deque = deque()  # (t_s, max motor temp) inside the rate window
 
         # Metrics counters
         self._cmd_total: int = 0
@@ -242,6 +265,23 @@ class VesselInterlock(Module):
                 self._max_temp_c = max_temp
             if battery_pct is not None:
                 self._battery_pct = battery_pct
+            if max_temp is not None:
+                self._temp_hist.append((now_s, max_temp))
+                while self._temp_hist and self._temp_hist[0][0] < now_s - self.cfg.thermal_rate_window_s:
+                    self._temp_hist.popleft()
+
+    def _heating_rate_c_per_s(self) -> float:
+        """Least-squares slope of the hottest motor temperature over the rate window."""
+        h = self._temp_hist
+        if len(h) < 5:
+            return 0.0
+        n = len(h)
+        mt = sum(t for t, _ in h) / n
+        my = sum(y for _, y in h) / n
+        sxx = sum((t - mt) ** 2 for t, _ in h)
+        if sxx <= 0.0:
+            return 0.0
+        return sum((t - mt) * (y - my) for t, y in h) / sxx
 
     def evaluate_cmd(self, msg: Any, timestamp_s: Optional[float] = None) -> Tuple[Twist, InterlockDecision]:
         """Evaluate an incoming Twist command against all active safety gates."""
@@ -268,6 +308,15 @@ class VesselInterlock(Module):
                 if ls_gap_ms > self.cfg.lowstate_stale_ms:
                     scale = min(scale, self.cfg.warn_speed_scale)
                     reasons.append(f"lowstate_stale:{ls_gap_ms:.0f}ms")
+
+                if (self._max_temp_c is not None and self.cfg.thermal_predict_horizon_s > 0
+                        and self._max_temp_c >= self.cfg.thermal_predict_floor_c
+                        and self._max_temp_c < self.cfg.thermal_cutoff_c):
+                    rate = self._heating_rate_c_per_s()
+                    projected = self._max_temp_c + max(rate, 0.0) * self.cfg.thermal_predict_horizon_s
+                    if projected >= self.cfg.thermal_cutoff_c:
+                        veto = True
+                        reasons.append(f"thermal_predicted:{self._max_temp_c:.1f}C+{rate * 60:.2f}C/min")
 
                 if self._max_temp_c is not None:
                     if self._max_temp_c >= self.cfg.thermal_cutoff_c:
