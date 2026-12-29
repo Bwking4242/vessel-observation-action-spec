@@ -20,6 +20,7 @@ flag = copy.deepcopy(frame); flag["safety_interlock"]["e_stop_triggered"] = True
 b = fresh(); assert b.process_frame(flag) is False and b.e_stop_tripped
 bad = copy.deepcopy(frame); del bad["vessel_id"]
 b = fresh(); assert b.process_frame(bad) is False
-b = fresh(); b.last_heartbeat = time.time() - 0.060; b.watchdog_tick(); assert b.e_stop_tripped
+b = fresh(); b.last_heartbeat = time.time() - 0.160; b.watchdog_tick(); assert b.e_stop_tripped
+b = fresh(); b.last_heartbeat = time.time() - 0.117; b.watchdog_tick(); assert not b.e_stop_tripped  # worst real Go2 odom gap
 b = fresh(); b.watchdog_tick(); assert not b.e_stop_tripped
-print("All 6 safety-path tests passed.")
+print("All 7 safety-path tests passed.")
