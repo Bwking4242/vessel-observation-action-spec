@@ -11,7 +11,7 @@ An open, schema-strict observation-action contract for ROS 2 robots, from 6-DOF 
 | `vessel_ros2_bridge.py` | Python bridge that validates frames against the schema and runs the safety checks. |
 | `vessel_telemetry_node.cpp` | C++ reference node showing how the same checks sit in a ROS 2 control loop. |
 | `tests/test_failure_paths.py` | Software tests for the bridge's safety paths. |
-| `dimos/` | dimOS `Module` version of the interlock for the Unitree Go2, with a replay test on a real Go2 recording. See `dimos/RESULTS.md`. |
+| `dimos/` | dimOS `Module` version of the interlock for the Unitree Go2, with a replay test on a real Go2 recording and a live test inside the dimOS runtime. See `dimos/RESULTS.md`. |
 
 ## Safety rules in the spec
 
@@ -27,7 +27,7 @@ An open, schema-strict observation-action contract for ROS 2 robots, from 6-DOF 
 | JSON Schema | Written. The sample frame validates. |
 | Python bridge | Runs. `tests/test_failure_paths.py` passes 7 software tests: a normal frame, a frame over 85 °C, the e-stop flag, a frame missing a required field, a late heartbeat (160 ms), a 117 ms gap (the worst seen on the real Go2) that must not trip, and an on-time one. |
 | C++ node | Reference code. It passes a standard C++17 syntax check, but it uses placeholder types and has **not** been built against ROS 2 (`rclcpp`) yet. |
-| dimOS module | Replayed against dimOS's public Go2 recording (real odom, simulated commands). At 150 ms: 0 false trips in 1,198 commands, and 5 of 5 injected dropouts caught. Not yet run inside the dimOS runtime; thermal and battery cutoffs are untested because that recording has no lowstate. |
+| dimOS module | Replayed against dimOS's public Go2 recording (real odom, simulated commands). At 150 ms: 0 false trips in 1,198 commands, and 5 of 5 injected dropouts caught. Also run live inside a dimOS blueprint (dimOS-core `a41f20f1`, separate worker processes): passes commands through, clamps 5.0 to 1.5 m/s, zeroes all commands when odom stops, recovers when it resumes. Not yet run with the real Go2 driver in the loop; thermal and battery cutoffs are untested because that recording has no lowstate. |
 | Hardware | None yet. No physical robot has run this. Hardware tests depend on getting test hardware. |
 
 ## Run it
@@ -37,6 +37,7 @@ pip install jsonschema
 python vessel_ros2_bridge.py
 python tests/test_failure_paths.py
 python dimos/run_go2_replay.py   # downloads the 84 MB Go2 recording on first run
+python dimos/e2e_blueprint.py    # live dimOS blueprint test; needs dimOS-core installed
 ```
 
 ## Roadmap
