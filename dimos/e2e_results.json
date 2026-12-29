@@ -1,0 +1,49 @@
+{
+ "build_s": 1.4,
+ "healthy": {
+  "sent": 20,
+  "received": 20,
+  "nonzero": 20,
+  "max_vx": 0.8
+ },
+ "clamp": {
+  "sent_vx": 5.0,
+  "received": 20,
+  "max_vx": 1.5
+ },
+ "odom_lost": {
+  "sent": 20,
+  "received": 20,
+  "nonzero": 0
+ },
+ "recovered": {
+  "sent": 20,
+  "received": 20,
+  "nonzero": 20
+ },
+ "interlock_metrics": {
+  "cmd_total": 80,
+  "actions": {
+   "ALLOW": 40,
+   "THROTTLE": 20,
+   "VETO": 20
+  },
+  "reason_counts": {
+   "velocity_clamped": 20,
+   "odom_watchdog_timeout": 20
+  },
+  "odom_frames": 110,
+  "config": {
+   "odom_watchdog_ms": 150.0,
+   "max_odom_speed_outlier_mps": 3.0,
+   "thermal_warn_c": 75.0,
+   "thermal_cutoff_c": 85.0,
+   "battery_warn_pct": 25.0,
+   "battery_cutoff_pct": 15.0,
+   "max_linear_mps": 1.5,
+   "max_angular_rps": 1.2,
+   "warn_speed_scale": 0.5,
+   "lowstate_stale_ms": 1000.0
+  }
+ }
+}

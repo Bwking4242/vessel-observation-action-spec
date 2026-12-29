@@ -19,7 +19,7 @@ STUBS = {
     "dimos/__init__.py": "", "dimos/core/__init__.py": "", "dimos/msgs/__init__.py": "",
     "dimos/msgs/geometry_msgs/__init__.py": "",
     "dimos/core/core.py": "def rpc(f):\n    return f\n",
-    "dimos/core/module.py": "class Module:\n    def __init__(self, *a, **k): pass\n    def start(self): pass\n",
+    "dimos/core/module.py": "import typing\nclass ModuleConfig:\n    def __init__(self, **k):\n        for n, v in k.items(): setattr(self, n, v)\nclass Module:\n    def __init__(self, **k):\n        self.config = typing.get_type_hints(type(self))[\"config\"](**k)\n    def start(self): pass\n",
     "dimos/core/stream.py": "class _P:\n    def __class_getitem__(cls, k): return cls\nIn = _P\nOut = _P\n",
     "dimos/msgs/geometry_msgs/Twist.py": "class V:\n    def __init__(s, x=0.0, y=0.0, z=0.0): s.x, s.y, s.z = x, y, z\nclass Twist:\n    def __init__(s): s.linear = V(); s.angular = V()\n",
     "dimos/msgs/geometry_msgs/PoseStamped.py": "class PoseStamped: pass\n",
@@ -36,7 +36,7 @@ except ImportError:
     sys.path.insert(0, stub)
     USING = "stand-ins"
 sys.path.insert(0, HERE)
-from vessel_interlock_dimos import VesselInterlock, InterlockConfig  # noqa: E402
+from vessel_interlock_dimos import VesselInterlock  # noqa: E402
 from dimos.msgs.geometry_msgs.Twist import Twist  # noqa: E402
 
 def fetch():
@@ -59,7 +59,7 @@ def pose(x, y):
     return types.SimpleNamespace(position=types.SimpleNamespace(x=x, y=y))
 
 def run(odom, watchdog_ms, hz=20.0, drop=()):
-    m = VesselInterlock(InterlockConfig(odom_watchdog_ms=watchdog_ms))
+    m = VesselInterlock(odom_watchdog_ms=watchdog_ms)
     keep = [o for o in odom if not any(a <= o[0] < b for a, b in drop)]
     ev = [(t, "o", (x, y)) for t, x, y in keep]
     t = odom[0][0] + 0.001

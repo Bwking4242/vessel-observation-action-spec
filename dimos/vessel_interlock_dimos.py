@@ -29,19 +29,22 @@ import math
 import statistics
 import threading
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field  # noqa: F401
 from typing import Any, Dict, List, Optional, Tuple
 
 from dimos.core.core import rpc
-from dimos.core.module import Module
+from dimos.core.module import Module, ModuleConfig
 from dimos.core.stream import In, Out
 from dimos.msgs.geometry_msgs.PoseStamped import PoseStamped
 from dimos.msgs.geometry_msgs.Twist import Twist
 
 
-@dataclass(frozen=True)
-class InterlockConfig:
-    """Safety thresholds tuned against real Go2 replay characteristics."""
+class VesselInterlockConfig(ModuleConfig):
+    """Safety thresholds tuned against real Go2 replay characteristics.
+
+    A dimOS ModuleConfig, so every field can be set from a blueprint,
+    e.g. VesselInterlock.blueprint(odom_watchdog_ms=150.0).
+    """
 
     odom_watchdog_ms: float = 150.0
     max_odom_speed_outlier_mps: float = 3.0
@@ -53,6 +56,14 @@ class InterlockConfig:
     max_angular_rps: float = 1.2
     warn_speed_scale: float = 0.5
     lowstate_stale_ms: float = 1000.0
+
+
+# Only the interlock's own thresholds (ModuleConfig also carries RPC/transport plumbing).
+INTERLOCK_FIELDS = (
+    "odom_watchdog_ms", "max_odom_speed_outlier_mps", "thermal_warn_c", "thermal_cutoff_c",
+    "battery_warn_pct", "battery_cutoff_pct", "max_linear_mps", "max_angular_rps",
+    "warn_speed_scale", "lowstate_stale_ms",
+)
 
 
 @dataclass
@@ -153,9 +164,11 @@ class VesselInterlock(Module):
     odom: In[PoseStamped]
     lowstate: In[Any]  # Optional LowStateMsg (absent in go2_short replay)
 
-    def __init__(self, config: Optional[InterlockConfig] = None, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self.cfg = config or InterlockConfig()
+    config: VesselInterlockConfig
+
+    def __init__(self, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.cfg = self.config
         self._lock = threading.Lock()
 
         # Liveness / odom state
@@ -336,7 +349,7 @@ class VesselInterlock(Module):
             vetoed = self._actions["VETO"]
             lats = list(self._latencies_us)
             return {
-                "config": asdict(self.cfg),
+                "config": {k: getattr(self.cfg, k) for k in INTERLOCK_FIELDS},
                 "odom_frames": self._odom_frames,
                 "pose_jumps_rejected": self._pose_jumps_rejected,
                 "filtered_odom_speed_mps": round(self._filtered_odom_speed_mps, 4),

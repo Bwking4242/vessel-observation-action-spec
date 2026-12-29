@@ -1,7 +1,7 @@
 {
  "watchdog_50ms": {
   "config": {
-   "odom_watchdog_ms": 50,
+   "odom_watchdog_ms": 50.0,
    "max_odom_speed_outlier_mps": 3.0,
    "thermal_warn_c": 75.0,
    "thermal_cutoff_c": 85.0,
@@ -30,17 +30,17 @@
    "odom_pose_jump_rejected": 1
   },
   "latency_us": {
-   "mean": 3.612,
-   "p50": 3.082,
-   "p95": 5.522,
-   "p99": 16.887,
-   "max": 34.547
+   "mean": 7.097,
+   "p50": 3.701,
+   "p95": 8.429,
+   "p99": 54.858,
+   "max": 1161.899
   },
   "false_vetoes": 99
  },
  "watchdog_100ms": {
   "config": {
-   "odom_watchdog_ms": 100,
+   "odom_watchdog_ms": 100.0,
    "max_odom_speed_outlier_mps": 3.0,
    "thermal_warn_c": 75.0,
    "thermal_cutoff_c": 85.0,
@@ -68,17 +68,17 @@
    "odom_pose_jump_rejected": 1
   },
   "latency_us": {
-   "mean": 3.705,
-   "p50": 3.018,
-   "p95": 5.424,
-   "p99": 13.76,
-   "max": 123.763
+   "mean": 6.797,
+   "p50": 3.69,
+   "p95": 8.736,
+   "p99": 49.264,
+   "max": 722.088
   },
   "false_vetoes": 0
  },
  "watchdog_150ms": {
   "config": {
-   "odom_watchdog_ms": 150,
+   "odom_watchdog_ms": 150.0,
    "max_odom_speed_outlier_mps": 3.0,
    "thermal_warn_c": 75.0,
    "thermal_cutoff_c": 85.0,
@@ -106,17 +106,17 @@
    "odom_pose_jump_rejected": 1
   },
   "latency_us": {
-   "mean": 3.5,
-   "p50": 3.016,
-   "p95": 5.35,
-   "p99": 11.377,
-   "max": 57.811
+   "mean": 6.056,
+   "p50": 3.669,
+   "p95": 7.943,
+   "p99": 29.268,
+   "max": 696.375
   },
   "false_vetoes": 0
  },
  "watchdog_200ms": {
   "config": {
-   "odom_watchdog_ms": 200,
+   "odom_watchdog_ms": 200.0,
    "max_odom_speed_outlier_mps": 3.0,
    "thermal_warn_c": 75.0,
    "thermal_cutoff_c": 85.0,
@@ -144,17 +144,17 @@
    "odom_pose_jump_rejected": 1
   },
   "latency_us": {
-   "mean": 3.879,
-   "p50": 3.006,
-   "p95": 5.319,
-   "p99": 14.941,
-   "max": 335.96
+   "mean": 3.978,
+   "p50": 3.598,
+   "p95": 6.28,
+   "p99": 12.474,
+   "max": 27.655
   },
   "false_vetoes": 0
  },
  "dropout_injection_150ms": {
   "config": {
-   "odom_watchdog_ms": 150,
+   "odom_watchdog_ms": 150.0,
    "max_odom_speed_outlier_mps": 3.0,
    "thermal_warn_c": 75.0,
    "thermal_cutoff_c": 85.0,
@@ -183,11 +183,11 @@
    "odom_pose_jump_rejected": 1
   },
   "latency_us": {
-   "mean": 3.227,
-   "p50": 3.001,
-   "p95": 4.954,
-   "p99": 7.379,
-   "max": 27.457
+   "mean": 5.29,
+   "p50": 3.623,
+   "p95": 6.34,
+   "p99": 17.785,
+   "max": 556.425
   },
   "false_vetoes": 0,
   "dropouts_caught": "5/5"
